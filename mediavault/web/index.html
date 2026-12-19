@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self'">
+<title>MediaVault</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>MediaVault</h1>
+  <button id="open-settings" class="plain">Settings</button>
+</header>
+
+<main>
+  <form id="link-form">
+    <label for="link" class="sr">Link to a video</label>
+    <input id="link" type="text" placeholder="Paste a link" autocomplete="off" spellcheck="false" autofocus>
+    <button id="look" type="submit">Find video</button>
+  </form>
+  <label class="check" id="login-row"><input type="checkbox" id="use-login"> <span id="login-text"></span></label>
+
+  <div id="setup" class="notice" hidden></div>
+  <div id="problem" class="notice bad" role="alert" hidden></div>
+
+  <section id="found" hidden aria-label="Found video">
+    <div id="picture"><img id="thumb" alt=""><span id="length"></span></div>
+    <div id="about">
+      <h2 id="title" dir="auto"></h2>
+      <p id="by" dir="auto"></p>
+      <fieldset id="modes">
+        <legend class="sr">What to save</legend>
+        <label><input type="radio" name="mode" value="video" checked><span>Video</span></label>
+        <label><input type="radio" name="mode" value="audio"><span>Audio only</span></label>
+      </fieldset>
+      <div class="row">
+        <label for="quality" class="sr">Quality</label>
+        <select id="quality"></select>
+        <button id="download">Download</button>
+      </div>
+      <p id="hint"></p>
+    </div>
+  </section>
+
+  <section id="shelf">
+    <div class="bar"><h2>Downloads</h2><button id="clear" class="plain" hidden>Clear finished</button></div>
+    <ul id="jobs"></ul>
+    <p id="empty">Nothing here yet. Paste a link from YouTube, X, Instagram or another site to start.</p>
+  </section>
+</main>
+
+<div id="undo" role="status" hidden><span id="undo-text"></span><button id="undo-button">Undo</button></div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="bar"><h2 id="settings-title">Settings</h2><button id="close-settings" class="plain">Close</button></div>
+  <div class="set">
+    <h3>Download folder</h3>
+    <p id="folder" class="path"></p>
+    <button id="pick-folder">Change folder</button>
+  </div>
+  <div class="set">
+    <h3><label for="concurrent">Downloads at the same time</label></h3>
+    <select id="concurrent"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  </div>
+  <div class="set">
+    <h3><label for="login-source">Sign-in for private or restricted videos</label></h3>
+    <p>MediaVault can use the sign-in from a browser on this computer. Instagram usually needs this. Firefox works best; on Windows, Chrome and Edge often block it.</p>
+    <div class="row">
+      <select id="login-source">
+        <option value="">Don't use a sign-in</option>
+        <option value="firefox">Firefox</option><option value="chrome">Chrome</option>
+        <option value="chromium">Chromium</option><option value="edge">Edge</option>
+        <option value="brave">Brave</option><option value="opera">Opera</option>
+        <option value="vivaldi">Vivaldi</option><option value="safari">Safari</option>
+        <option value="file" hidden>Cookies file</option>
+      </select>
+      <button id="pick-login">Use a cookies file</button>
+    </div>
+    <p id="login-file" class="path"></p>
+  </div>
+  <div class="set">
+    <h3>Download tools</h3>
+    <p id="versions"></p>
+    <label class="check"><input type="checkbox" id="auto-update"> Update yt-dlp and Deno automatically, once a day</label>
+    <div class="row"><button id="update">Check for updates</button><button id="go-back" hidden></button></div>
+    <p id="tool-status" role="status"></p>
+  </div>
+  <p id="about-app"></p>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

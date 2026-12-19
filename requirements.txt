@@ -1,0 +1,4 @@
+pywebview==6.2.1; sys_platform != "linux"
+pywebview[qt]==6.2.1; sys_platform == "linux"
+platformdirs>=4.2
+certifi
